@@ -107,7 +107,7 @@ export default function RoomPage() {
         )}
 
         {playing && item(playing.id) && (
-          <Player item={item(playing.id)!} kind={playing.kind} onClose={() => setPlaying(null)} notify={notify} />
+          <Player item={item(playing.id)!} roomCode={session.code} kind={playing.kind} onClose={() => setPlaying(null)} notify={notify} />
         )}
 
         {toast && <div className="toast">{toast}</div>}

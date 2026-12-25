@@ -30,6 +30,7 @@ export async function POST(request: Request) {
           throw new Error('Not allowed');
         }
         return {
+          access: 'private',
           allowedContentTypes: AUDIO_TYPES,
           maximumSizeInBytes: 25 * 1024 * 1024,
           addRandomSuffix: true,

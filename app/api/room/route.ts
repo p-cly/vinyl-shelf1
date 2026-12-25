@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     if (op === 'join') {
       const room = await readRoom(String(code ?? '').trim().toUpperCase());
       if (!room) return NextResponse.json({ error: 'No room with that code 🥲' }, { status: 404 });
-      if (room.members.length >= 2) return NextResponse.json({ error: 'That room already has its two people.' }, { status: 403 });
+      if (room.members.length >= 3) return NextResponse.json({ error: 'That room already has its two people.' }, { status: 403 });
       const member = { id: uid(), name: who, emoji: EMOJI[1], token: uid() + uid() };
       room.members.push(member);
       room.rev++;

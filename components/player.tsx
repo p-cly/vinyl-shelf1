@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Item, Track } from '@/lib/types';
 import { Disc, Modal } from './ui';
 
-export function Player({ item, kind, onClose, notify }: {
-  item: Item; kind: 'vinyl' | 'cd'; onClose: () => void; notify: (m: string) => void;
+export function Player({ item, roomCode, kind, onClose, notify }: {
+  item: Item; roomCode: string; kind: 'vinyl' | 'cd'; onClose: () => void; notify: (m: string) => void;
 }) {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [idx, setIdx] = useState(0);
@@ -18,7 +18,7 @@ export function Player({ item, kind, onClose, notify }: {
   }, [item.albumId]);
 
   const full = !!item.audioUrl;
-  const src = full ? item.audioUrl : tracks[idx]?.preview;
+  const src = full ? `/api/audio?code=${encodeURIComponent(roomCode)}&item=${encodeURIComponent(item.id)}` : tracks[idx]?.preview;
   const label = full ? (item.audioName ?? 'your upload') : tracks[idx]?.name ?? 'loading…';
 
   useEffect(() => {

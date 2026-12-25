@@ -21,6 +21,7 @@ export type Item = {
   appleUrl?: string;
   spotifyUrl: string;
   audioUrl?: string;      // user's own upload → full-length playback
+  audioPath?: string;
   audioName?: string;
   addedBy: string;
   addedAt: number;

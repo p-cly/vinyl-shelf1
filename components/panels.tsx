@@ -190,11 +190,15 @@ function InvRow({ item, held, onPick, mutate, session, notify }: {
     setUploading(true);
     try {
       const blob = await upload(`audio/${item.id}-${file.name}`, file, {
-        access: 'public',
+        access: 'private',
         handleUploadUrl: '/api/upload',
         clientPayload: JSON.stringify({ code: session.code, token: session.token }),
       });
-      mutate({ t: 'patch', id: item.id, patch: { audioUrl: blob.url, audioName: file.name } });
+      mutate({
+        t: 'patch',
+        id: item.id,
+        patch: { audioPath: blob.pathname, audioUrl: `/api/audio?code=${session.code}&item=${item.id}`, audioName: file.name },
+      });
       notify('Audio uploaded');
     } catch (error) {
       notify(error instanceof Error ? error.message : 'Audio upload failed');
