@@ -48,7 +48,7 @@ export async function POST(req: Request) {
       if (existingMember) {
         return NextResponse.json({ room: publicRoom(room), member: existingMember });
       }
-      if (room.members.length >= 5) {
+      if (room.members.length >= 2) {
         return NextResponse.json({ error: 'That room already has its two people.' }, { status: 403 });
       }
       const member = { id: uid(), name: who, emoji: EMOJI[room.members.length] ?? EMOJI[1], token: uid() + uid() };
